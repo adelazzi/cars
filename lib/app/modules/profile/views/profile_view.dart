@@ -4,7 +4,7 @@ import 'package:cars/app/core/components/inputs/imagepicker.dart';
 import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:cars/app/modules/profile/views/sections/accountoptionsection.dart';
 import 'package:cars/app/modules/profile/views/sections/mycarssection.dart';
-import 'package:cars/app/modules/profile/views/sections/quickqctionsection.dart';
+import 'package:cars/app/models/frombackend/usermodel.dart';
 import 'package:cars/app/modules/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,8 +38,8 @@ class ProfileView extends GetView<ProfileController> {
           backgroundColor: MainColors.backgroundColor(context),
           centerTitle: true,
           title: Text(
-            'My Profile',
-            style: TextStyles.titleMedium(context)
+            StringsAssetsConstants.myProfile,
+            style: TextStyles.titleSmall(context)
                 .copyWith(color: MainColors.primaryColor),
           ),
         ),
@@ -49,93 +49,97 @@ class ProfileView extends GetView<ProfileController> {
                 child: Column(
                   children: [
                     _buildProfileHeader(context),
-                    Wrap(
-                      spacing: 8.w,
-                      runSpacing: 8.h,
-                      children: usercontroller.currentUser.value.brands != null
-                          ? usercontroller.currentUser.value.brands!
-                              .map((brand) => GestureDetector(
-                                    onTap: () {
-                                      // Add functionality for tapping on a brand chip if needed
-                                    },
-                                    child: Container(
-                                      height: 40.h,
-                                      decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(10.r),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: MainColors.shadowColor(
-                                                context)!,
-                                            spreadRadius: 1.r,
-                                            blurRadius: 2.r,
-                                            offset: const Offset(0, 0),
+                    if (usercontroller.currentUser.value.userType ==
+                        UserType.store)
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 16.w, vertical: 12.h),
+                        child: Wrap(
+                          spacing: 8.w,
+                          runSpacing: 8.h,
+                          children: usercontroller.currentUser.value.brands !=
+                                  null
+                              ? usercontroller.currentUser.value.brands!
+                                  .map((brand) => GestureDetector(
+                                        onTap: () {
+                                          // Add functionality for tapping on a brand chip if needed
+                                        },
+                                        child: Container(
+                                          height: 40.h,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(10.r),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: MainColors.shadowColor(
+                                                    context)!,
+                                                spreadRadius: 1.r,
+                                                blurRadius: 2.r,
+                                                offset: const Offset(0, 0),
+                                              ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
-                                      child: Chip(
-                                        side: BorderSide.none,
-                                        label: Text(
-                                          brand.name,
-                                          style: TextStyles.bodyMedium(context)
-                                              .copyWith(
-                                            color: MainColors.primaryColor,
-                                            fontWeight: FontWeight.w600,
+                                          child: Chip(
+                                            side: BorderSide.none,
+                                            label: Text(
+                                              brand.name,
+                                              style:
+                                                  TextStyles.bodyMedium(context)
+                                                      .copyWith(
+                                                color: MainColors.primaryColor,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                            avatar: brand.image.isNotEmpty
+                                                ? Container(
+                                                    height: 60.r,
+                                                    width: 60.r,
+                                                    decoration: BoxDecoration(
+                                                      color: MainColors
+                                                          .backgroundColor(
+                                                              context),
+                                                      image: DecorationImage(
+                                                        image: NetworkImage(
+                                                            brand.image),
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                    ),
+                                                  )
+                                                : CircleAvatar(
+                                                    radius: 28.r,
+                                                    backgroundColor:
+                                                        MainColors.primaryColor,
+                                                    child: Icon(
+                                                      Icons.directions_car,
+                                                      color:
+                                                          MainColors.whiteColor,
+                                                      size: 20.sp,
+                                                    ),
+                                                  ),
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: 4.w, vertical: 4.h),
                                           ),
                                         ),
-                                        avatar: brand.image.isNotEmpty
-                                            ? Container(
-                                                height: 60.r,
-                                                width: 60.r,
-                                                decoration: BoxDecoration(
-                                                  color: MainColors
-                                                      .backgroundColor(context),
-                                                  image: DecorationImage(
-                                                    image: NetworkImage(
-                                                        brand.image),
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                ),
-                                              )
-                                            : CircleAvatar(
-                                                radius: 28.r,
-                                                backgroundColor:
-                                                    MainColors.primaryColor,
-                                                child: Icon(
-                                                  Icons.directions_car,
-                                                  color: Colors.white,
-                                                  size: 20.sp,
-                                                ),
-                                              ),
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 4.w, vertical: 4.h),
-                                      ),
-                                    ),
-                                  ))
-                              .toList()
-                          : [
-                              Text(
-                                'No brands available',
-                                style: TextStyles.bodySmall(context).copyWith(
-                                  color: MainColors.errorColor(context),
-                                ),
-                              ),
-                            ],
-                    ),
-                    MyCarsSection(
-                      cars: controller.cars,
-                      onAddCar: () => controller.navigateToAddCar(),
-                      onCarTap: (index) =>
-                          controller.navigateToDetailsCar(index),
-                    ),
+                                      ))
+                                  .toList()
+                              : [],
+                        ),
+                      ),
+                    if (usercontroller.currentUser.value.userType !=
+                        UserType.store)
+                      MyCarsSection(
+                        cars: controller.cars,
+                        onAddCar: () => controller.navigateToAddCar(),
+                        onCarTap: (index) =>
+                            controller.navigateToDetailsCar(index),
+                      ),
                     SizedBox(height: 20.h),
                     AccountOptionSection(
-                      onPaymentMethods: () =>
-                          controller.navigateToPaymentMethods(),
-                      onSupport: () => controller.navigateToSupport(),
-                      onAbout: () => controller.navigateToAbout(),
-                      onLogout: () => controller.logout(),
+                      onLanguage: controller.openLanguage,
+                      onAbout: controller.openAbout,
+                      onLogout: controller.logout,
                     ),
+                    SizedBox(height: 32.h),
                   ],
                 ),
               )),
@@ -308,7 +312,7 @@ class ProfileView extends GetView<ProfileController> {
                   child: IconButton(
                     padding: EdgeInsets.zero,
                     icon: Icon(Icons.camera_alt,
-                        size: 15.sp, color: Colors.white),
+                        size: 15.sp, color: MainColors.whiteColor),
                     onPressed: () {
                       showModalBottomSheet(
                         context: context,
@@ -349,7 +353,7 @@ class ProfileView extends GetView<ProfileController> {
                                   ),
                                   textConfirm: StringsAssetsConstants.update,
                                   textCancel: StringsAssetsConstants.cancel,
-                                  confirmTextColor: Colors.white,
+                                  confirmTextColor: MainColors.whiteColor,
                                   onConfirm: () {
                                     Get.back(); // Close dialog
                                     controller.updateProfilePicture(image.path);
@@ -409,23 +413,27 @@ class ProfileView extends GetView<ProfileController> {
                     ),
                   ],
                 ),
-                SizedBox(height: 5.h),
-                Row(
-                  children: [
-                    Icon(Icons.star, size: 20.sp, color: Colors.amber),
-                    SizedBox(width: 4.w),
-                    Expanded(
-                      child: Container(
-                        padding: EdgeInsets.all(3.r),
-                        child: Text(
-                          usercontroller.currentUser.value.rating.toString() ??
-                              '0.0',
-                          style: TextStyles.bodySmall(context),
+                if (usercontroller.currentUser.value.userType ==
+                    UserType.store) ...[
+                  SizedBox(height: 5.h),
+                  Row(
+                    children: [
+                      Icon(Icons.star_rounded,
+                          size: 20.sp, color: MainColors.accentColor),
+                      SizedBox(width: 4.w),
+                      Expanded(
+                        child: Container(
+                          padding: EdgeInsets.all(3.r),
+                          child: Text(
+                            usercontroller.currentUser.value.rating
+                                .toStringAsFixed(1),
+                            style: TextStyles.bodySmall(context),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),

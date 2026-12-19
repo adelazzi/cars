@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:cars/app/core/styles/colors.dart';
-import 'package:cars/app/core/styles/text_styles.dart';
 import 'package:cars/app/modules/splash/controllers/splash_controller.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:lottie/lottie.dart';
@@ -166,12 +165,12 @@ class SplashView extends GetView<SplashController> {
                           child: Column(
                             children: [
                               Text(
-                                'CARS',
+                                StringsAssetsConstants.appName,
                                 style: TextStyle(
                                   fontSize: 42.sp,
                                   fontWeight: FontWeight.w900,
                                   color: Colors.white,
-                                  letterSpacing: 8.sp,
+                                  letterSpacing: 2.sp,
                                   shadows: [
                                     Shadow(
                                       offset: Offset(0, 4.h),
@@ -197,7 +196,7 @@ class SplashView extends GetView<SplashController> {
                               ),
                               SizedBox(height: 12.h),
                               Text(
-                                'Drive Your Dreams',
+                                StringsAssetsConstants.appTagline,
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.w300,

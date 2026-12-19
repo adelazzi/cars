@@ -14,7 +14,7 @@ class FastrequestView extends GetView<FastrequestController> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          ' fastrequest Page ' ,
+          ' fastrequest Page ',
           style: TextStyles.titleSmall(context)
               .copyWith(color: MainColors.primaryColor),
         ),

@@ -1,4 +1,3 @@
-import 'package:cars/app/models/frombackend/usermodel.dart';
 import 'package:cars/app/modules/orders/controllers/orders_controller.dart';
 import 'package:cars/app/modules/profile/controllers/profile_controller.dart';
 import 'package:cars/app/modules/user_controller.dart';

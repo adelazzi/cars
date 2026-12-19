@@ -1,6 +1,7 @@
 import 'package:cars/app/core/components/bottoms/primary_button_component.dart';
 import 'package:cars/app/core/components/inputs/imagepicker.dart';
 import 'package:cars/app/core/components/inputs/text_input_component_labelinborder.dart';
+import 'package:cars/app/core/components/others/wilaya_picker.dart';
 import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:cars/app/models/frombackend/usermodel.dart';
 import 'package:flutter/material.dart';
@@ -22,8 +23,8 @@ class RegisterView extends GetView<RegisterController> {
             begin: Alignment.bottomLeft,
             end: Alignment.topRight,
             colors: [
-              MainColors.primaryColor.withOpacity(0.5),
-              MainColors.primaryColor.withOpacity(0.1),
+              MainColors.accentColor.withOpacity(0.18),
+              MainColors.backgroundColor(context)!,
             ],
           ),
         ),
@@ -38,7 +39,7 @@ class RegisterView extends GetView<RegisterController> {
                 height: 200.h,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: MainColors.primaryColor.withOpacity(0.2),
+                  color: MainColors.accentColor.withOpacity(0.15),
                 ),
               ),
             ),
@@ -78,8 +79,6 @@ class RegisterView extends GetView<RegisterController> {
                       // Profile Image Selection
                       Center(
                         child: CustomImagePicker(
-
-                          
                           onImageSelected: (File) {
                             controller.selectedImage.value = File;
                           },
@@ -120,7 +119,7 @@ class RegisterView extends GetView<RegisterController> {
                       Container(
                         margin: EdgeInsets.only(bottom: 16.h),
                         child: Text(
-                          "Select Account Type",
+                          StringsAssetsConstants.selectAccountType,
                           style: TextStyle(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.bold,
@@ -151,7 +150,7 @@ class RegisterView extends GetView<RegisterController> {
                                 _buildUserTypeOption(
                                   context,
                                   UserType.client,
-                                  'Client',
+                                  StringsAssetsConstants.client,
                                   Icons.person,
                                   controller.selectedUserType.value ==
                                       UserType.client,
@@ -159,7 +158,7 @@ class RegisterView extends GetView<RegisterController> {
                                 _buildUserTypeOption(
                                   context,
                                   UserType.store,
-                                  'Store',
+                                  StringsAssetsConstants.store,
                                   Icons.store,
                                   controller.selectedUserType.value ==
                                       UserType.store,
@@ -176,13 +175,16 @@ class RegisterView extends GetView<RegisterController> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                     _buildSectionTitle(
-                                        context, "Store information"),
+                                        context,
+                                        StringsAssetsConstants
+                                            .storeInformation),
                                     SizedBox(height: 15.h),
                                     TextInputComponentWithLabelInBorder(
                                       controller:
                                           controller.storenameController,
-                                      label: 'Store Name',
-                                      hint: 'Enter store name',
+                                      label: StringsAssetsConstants.storeName,
+                                      hint:
+                                          StringsAssetsConstants.enterStoreName,
                                       prefixIcon: const Icon(
                                         Icons.store,
                                         color: MainColors.primaryColor,
@@ -202,10 +204,10 @@ class RegisterView extends GetView<RegisterController> {
                                                 horizontal: 4.w),
                                             child: FilterChip(
                                               label: Text(
-                                                day,
+                                                'day_${day.toLowerCase()}'.tr,
                                                 style: TextStyle(
                                                   color: isSelected
-                                                      ? Colors.white
+                                                      ? MainColors.whiteColor
                                                       : MainColors.primaryColor,
                                                 ),
                                               ),
@@ -215,7 +217,10 @@ class RegisterView extends GetView<RegisterController> {
                                               selectedColor:
                                                   MainColors.primaryColor,
                                               backgroundColor:
-                                                  Colors.grey.shade200,
+                                                  MainColors.inputColor(
+                                                      context),
+                                              checkmarkColor:
+                                                  MainColors.whiteColor,
                                             ),
                                           );
                                         }).toList(),
@@ -227,7 +232,8 @@ class RegisterView extends GetView<RegisterController> {
                       SizedBox(height: 15.h),
 
                       // Personal Information Section
-                      _buildSectionTitle(context, "Personal Information"),
+                      _buildSectionTitle(
+                          context, StringsAssetsConstants.personalInformation),
 
                       SizedBox(height: 15.h),
                       // Name fields in a row
@@ -256,8 +262,8 @@ class RegisterView extends GetView<RegisterController> {
                       Obx(
                         () => TextInputComponentWithLabelInBorder(
                           controller: controller.emailController,
-                          label: "Email Address",
-                          hint: "Enter your email address",
+                          label: StringsAssetsConstants.emailAddress,
+                          hint: StringsAssetsConstants.enterEmail,
                           textInputType: TextInputType.emailAddress,
                           prefixIcon: const Icon(
                             Icons.email_outlined,
@@ -265,7 +271,7 @@ class RegisterView extends GetView<RegisterController> {
                           ),
                           validate: (p0) {
                             if (controller.emailerrortext == 'emailexist') {
-                              return 'Email already in use';
+                              return StringsAssetsConstants.emailAlreadyInUse;
                             }
                             return null;
                           },
@@ -287,7 +293,8 @@ class RegisterView extends GetView<RegisterController> {
                                 controller.isPasswordHidden.value
                                     ? Icons.visibility_off_outlined
                                     : Icons.visibility_outlined,
-                                color: Colors.black54,
+                                color: MainColors.textColor(context)
+                                    ?.withOpacity(0.6),
                               ),
                               onPressed: controller.togglePasswordVisibility,
                             ),
@@ -334,7 +341,7 @@ class RegisterView extends GetView<RegisterController> {
                                         color: controller
                                                     .selectedBirthDate.value ==
                                                 null
-                                            ? Colors.grey.shade500
+                                            ? MainColors.disableColor(context)
                                             : MainColors.textColor(context),
                                         fontSize: 16.sp,
                                       ),
@@ -351,7 +358,8 @@ class RegisterView extends GetView<RegisterController> {
                       SizedBox(height: 25.h),
 
                       // Address Section
-                      _buildSectionTitle(context, "Address Information"),
+                      _buildSectionTitle(
+                          context, StringsAssetsConstants.addressInformation),
 
                       SizedBox(height: 15.h),
 
@@ -369,19 +377,33 @@ class RegisterView extends GetView<RegisterController> {
                       SizedBox(height: 15.h),
 
                       // Wilaya and commune
-                      TextInputComponentWithLabelInBorder(
-                        controller: controller.wilayaController,
-                        label: "Wilaya",
-                        hint: "Enter your wilaya",
-                        prefixIcon: const Icon(
-                          Icons.map_outlined,
-                          color: MainColors.primaryColor,
+                      GestureDetector(
+                        onTap: () async {
+                          final picked = await showWilayaPicker(context);
+                          if (picked != null) {
+                            controller.wilayaController.text =
+                                wilayaDisplayName(picked);
+                          }
+                        },
+                        child: AbsorbPointer(
+                          child: TextInputComponentWithLabelInBorder(
+                            controller: controller.wilayaController,
+                            label: StringsAssetsConstants.wilaya,
+                            hint: StringsAssetsConstants.chooseWilaya,
+                            readOnly: true,
+                            prefixIcon: const Icon(
+                              Icons.map_outlined,
+                              color: MainColors.primaryColor,
+                            ),
+                            suffixIcon: const Icon(Icons.arrow_drop_down,
+                                color: MainColors.primaryColor),
+                          ),
                         ),
                       ),
                       TextInputComponentWithLabelInBorder(
                         controller: controller.communeController,
-                        label: "Commune",
-                        hint: "Enter your commune",
+                        label: StringsAssetsConstants.commune,
+                        hint: StringsAssetsConstants.enterCommune,
                         prefixIcon: const Icon(
                           Icons.location_city,
                           color: MainColors.primaryColor,
@@ -391,21 +413,21 @@ class RegisterView extends GetView<RegisterController> {
                       SizedBox(height: 30.h),
 
                       // Register Button with animation
-                      PrimaryButtonComponent(
-                        onTap: controller.isLoading.value
-                            ? () {}
-                            : controller.handleRegistration,
-                        text: StringsAssetsConstants.createAccount,
-                        isLoading: controller.isLoading.value,
-                        backgroundColor: MainColors.primaryColor,
-                        textColor: MainColors.whiteColor,
-                        borderRadius: BorderRadius.circular(28.r),
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        iconLink: null,
-                        width: double.infinity,
-                        height: 56.h,
-                      ),
+                      Obx(() => PrimaryButtonComponent(
+                            onTap: controller.isLoading.value
+                                ? () {}
+                                : controller.handleRegistration,
+                            text: StringsAssetsConstants.createAccount,
+                            isLoading: controller.isLoading.value,
+                            backgroundColor: MainColors.primaryColor,
+                            textColor: MainColors.whiteColor,
+                            borderRadius: BorderRadius.circular(28.r),
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.bold,
+                            iconLink: null,
+                            width: double.infinity,
+                            height: 56.h,
+                          )),
 
                       SizedBox(height: 24.h),
 
@@ -463,7 +485,9 @@ class RegisterView extends GetView<RegisterController> {
           duration: Duration(milliseconds: 300),
           margin: EdgeInsets.all(5.r),
           decoration: BoxDecoration(
-            color: isSelected ? MainColors.primaryColor : Colors.white,
+            color: isSelected
+                ? MainColors.primaryColor
+                : Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(10.r),
             boxShadow: isSelected
                 ? [
@@ -481,14 +505,16 @@ class RegisterView extends GetView<RegisterController> {
               children: [
                 Icon(
                   icon,
-                  color: isSelected ? Colors.white : MainColors.primaryColor,
+                  color: isSelected
+                      ? MainColors.whiteColor
+                      : MainColors.primaryColor,
                 ),
                 SizedBox(width: 8.w),
                 Text(
                   title,
                   style: TextStyle(
                     color: isSelected
-                        ? Colors.white
+                        ? MainColors.whiteColor
                         : MainColors.textColor(context),
                     fontWeight:
                         isSelected ? FontWeight.bold : FontWeight.normal,

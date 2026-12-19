@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class wilayacard extends StatelessWidget {
-  wilayacard({super.key, required this.wilaya});
-  Wilaya wilaya;
+  const wilayacard({super.key, required this.wilaya});
+  final Wilaya wilaya;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -20,7 +20,7 @@ class wilayacard extends StatelessWidget {
             decoration: BoxDecoration(
                 boxShadow: [
                   BoxShadow(
-                    color: MainColors.primaryColor.withOpacity(0.3),
+                    color: MainColors.primaryColor.withOpacity(0.2),
                     blurRadius: 10.r,
                     offset: Offset(0, 5.h),
                   ),

@@ -35,7 +35,7 @@ class ToastComponent {
                   ? MainColors.primaryColor
                   : type == ToastTypes.copies
                       ? MainColors.blackColor.withOpacity(0.2)
-                      : MainColors.secondaryColor,
+                      : MainColors.primaryColor,
       isDismissible: true,
       titleText: const Text(
         '',

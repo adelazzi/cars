@@ -1,121 +1,92 @@
+import 'package:cars/app/core/constants/strings_assets_constants.dart';
+import 'package:cars/app/core/styles/colors.dart';
 import 'package:cars/app/core/styles/text_styles.dart';
 import 'package:cars/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
-class QuickActionsSection extends StatelessWidget {
-  const QuickActionsSection({Key? key}) : super(key: key);
+/// The main call to action on Home: "What part do you need?".
+/// Opens the part request flow (fastrequest module).
+class SearchPartCard extends StatelessWidget {
+  const SearchPartCard({Key? key}) : super(key: key);
 
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Text(
-            'Quick Actions',
-            style: TextStyles.titleMedium(context).copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        SizedBox(height: 16.h),
-        SizedBox(
-          height: 110.h,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
-            physics: const BouncingScrollPhysics(),
-            children: [
-              ActionCard(
-                ontap: () {
-                  Get.toNamed(Routes.FASTREQUEST);
-                },
-                title: 'Emergency',
-                icon: Icons.emergency,
-                color: Colors.redAccent,
-              ),
-              ActionCard(
-                title: 'Repair',
-                ontap: () {},
-                icon: Icons.build_rounded,
-                color: Colors.blueAccent,
-              ),
-              ActionCard(
-                ontap: () {},
-                title: 'Towing',
-                icon: Icons.car_repair,
-                color: Colors.orangeAccent,
-              ),
-              ActionCard(
-                ontap: () {},
-                title: 'Service',
-                icon: Icons.miscellaneous_services,
-                color: Colors.purpleAccent,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class ActionCard extends StatelessWidget {
-  final String title;
-  final IconData icon;
-  final Color color;
-  final VoidCallback ontap;
-
-  const ActionCard({
-    Key? key,
-    required this.title,
-    required this.icon,
-    required this.ontap,
-    required this.color,
-  }) : super(key: key);
+  void _openRequest() => Get.toNamed(Routes.FASTREQUEST);
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: ontap,
-      child: Container(
-        width: 90.w,
-        margin: EdgeInsets.symmetric(horizontal: 8.w),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(16.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: color.withOpacity(0.1),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Icon(icon, color: color, size: 28.sp),
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(20.r),
+      decoration: BoxDecoration(
+        gradient: MainColors.primaryGradientColor,
+        borderRadius: BorderRadius.circular(24.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            StringsAssetsConstants.searchPartTitle,
+            style: TextStyles.titleSmall(context).copyWith(
+              color: MainColors.whiteColor,
+              fontWeight: FontWeight.w800,
             ),
-            SizedBox(height: 8.h),
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
-                color: Theme.of(context).textTheme.bodyLarge?.color,
+            maxLines: 2,
+          ),
+          SizedBox(height: 14.h),
+          Material(
+            color: MainColors.whiteColor,
+            borderRadius: BorderRadius.circular(14.r),
+            child: InkWell(
+              onTap: _openRequest,
+              borderRadius: BorderRadius.circular(14.r),
+              child: Container(
+                height: 50.h,
+                padding: EdgeInsets.symmetric(horizontal: 14.w),
+                child: Row(
+                  children: [
+                    Icon(Iconsax.search_normal_1,
+                        size: 20.sp, color: MainColors.categoryColor),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Text(
+                        StringsAssetsConstants.searchPartHint,
+                        style: TextStyles.bodyMedium(context)
+                            .copyWith(color: MainColors.categoryColor),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Icon(Iconsax.camera,
+                        size: 22.sp, color: MainColors.primaryColor),
+                  ],
+                ),
               ),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
-          ],
-        ),
+          ),
+          SizedBox(height: 12.h),
+          SizedBox(
+            height: 52.h,
+            child: ElevatedButton(
+              onPressed: _openRequest,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: MainColors.accentColor,
+                foregroundColor: MainColors.onAccentColor,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
+              ),
+              child: Text(
+                StringsAssetsConstants.askNearbyStores,
+                style: TextStyles.bodyLarge(context).copyWith(
+                  color: MainColors.onAccentColor,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

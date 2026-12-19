@@ -112,13 +112,22 @@ Future<void> initializeLocalNotifications() async {
   await flutterLocalNotificationsPlugin.initialize(initializationSettings);
 }
 
+bool get _isMobile =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS);
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await TranslationsAssetsReader.initialize();
   await TranslationUtil.initialize();
   await ThemeUtil.initialize();
-  await requestAndRegisterNotification();
-  LocalNotificationService.initialize();
+  // Firebase (push + Crashlytics) is only configured for Android/iOS.
+  // Skipping it elsewhere lets the UI be previewed on web/desktop.
+  if (_isMobile) {
+    await requestAndRegisterNotification();
+    LocalNotificationService.initialize();
+  }
   Get.put(UserController(), permanent: true);
 
   SystemChrome.setPreferredOrientations(
@@ -143,10 +152,10 @@ Future<void> main() async {
           // );
           // },
 
-          transitionDuration: const Duration(milliseconds: 1000),
-          defaultTransition: Transition.circularReveal,
+          transitionDuration: const Duration(milliseconds: 300),
+          defaultTransition: Transition.cupertino,
           debugShowCheckedModeBanner: false,
-          title: "CAR DZ",
+          title: "Biyasa",
           initialRoute: AppPages.INITIAL,
           getPages: AppPages.routes,
           translations: Translation(),

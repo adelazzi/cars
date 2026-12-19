@@ -338,30 +338,6 @@ class _CarsBrandComponentState extends State<CarsBrandComponent>
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // // // Usage Example with GridView
 // // class CarBrandsGrid extends StatelessWidget {
 //   final List<Map<String, dynamic>> brands = [

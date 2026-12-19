@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:cars/app/models/frombackend/adsmodel.dart';
-import 'package:cars/app/models/frombackend/ordermodel.dart';
 import 'package:cars/app/models/frombackend/usermodel.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -97,7 +96,7 @@ class HomeController extends GetxController {
   }
 
   //////////////////////////// Store section
-  List<UserModel> topStores = <UserModel>[].obs;
+  final RxList<UserModel> topStores = <UserModel>[].obs;
   RxList<UserModel> allStores = <UserModel>[].obs;
   RxBool isLoadingStores = false.obs;
 
@@ -118,7 +117,7 @@ class HomeController extends GetxController {
 
 /////////////////////////////////// Brands part
 
-  final List<User_brands> topBrands = [];
+  final RxList<User_brands> topBrands = <User_brands>[].obs;
 
   Future<void> fetchTopBrands() async {
     topBrands.clear();

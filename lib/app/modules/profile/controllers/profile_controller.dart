@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:cars/app/core/components/others/languagebottomsheet.dart';
 import 'package:cars/app/core/components/others/toast_component.dart';
 import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:cars/app/core/styles/colors.dart';
@@ -59,20 +60,38 @@ class ProfileController extends GetxController {
     }
   }
 
-  void navigateToEditProfile() {}
-  void navigateToFavorites() {}
-  void navigateToMaintenance() {}
-  void navigateToHistory() {}
   void navigateToAddCar() {
     Get.toNamed(Routes.ADDCAR);
   }
 
-  void navigateToPaymentMethods() {}
-  void navigateToSupport() {}
-  void navigateToAbout() {}
-  void logout() async {
-    await UserModel.logout();
-    Get.offAllNamed(Routes.LOGIN);
+  void openLanguage() {
+    Get.bottomSheet(const LanguageBottomSheet());
+  }
+
+  void openAbout() {
+    showAboutDialog(
+      context: Get.context!,
+      applicationName: StringsAssetsConstants.appName,
+      applicationVersion: '1.0.0',
+      applicationIcon: const Icon(Icons.where_to_vote_rounded,
+          color: MainColors.accentColor, size: 40),
+      children: [Text(StringsAssetsConstants.appTagline)],
+    );
+  }
+
+  void logout() {
+    Get.defaultDialog(
+      title: StringsAssetsConstants.logout,
+      middleText: StringsAssetsConstants.logoutConfirm,
+      textConfirm: StringsAssetsConstants.logout,
+      textCancel: StringsAssetsConstants.cancel,
+      confirmTextColor: MainColors.whiteColor,
+      buttonColor: MainColors.primaryColor,
+      onConfirm: () async {
+        await UserModel.logout();
+        Get.offAllNamed(Routes.LOGIN);
+      },
+    );
   }
 
   void navigateToDetailsCar(int index) {

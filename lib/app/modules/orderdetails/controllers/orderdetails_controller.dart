@@ -91,7 +91,4 @@ class OrderdetailsController extends GetxController {
       isProcessing.value = false;
     }
   }
-
-
-
 }

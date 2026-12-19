@@ -70,7 +70,7 @@ class AppPages {
 
     GetPage(
       name: _Paths.EXPLORE,
-      page: () => ExploreView(),
+      page: () => const ExploreView(),
       binding: ExploreBinding(),
     ),
 

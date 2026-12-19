@@ -1,18 +1,18 @@
+import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:cars/app/core/styles/colors.dart';
 import 'package:cars/app/core/styles/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:iconsax/iconsax.dart';
 
 class AccountOptionSection extends StatelessWidget {
-  final VoidCallback onPaymentMethods;
-  final VoidCallback onSupport;
+  final VoidCallback onLanguage;
   final VoidCallback onAbout;
   final VoidCallback onLogout;
 
   const AccountOptionSection({
     Key? key,
-    required this.onPaymentMethods,
-    required this.onSupport,
+    required this.onLanguage,
     required this.onAbout,
     required this.onLogout,
   }) : super(key: key);
@@ -20,37 +20,31 @@ class AccountOptionSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 300.h,
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        color: MainColors.backgroundColor(context),
-        borderRadius: BorderRadius.circular(16),
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: MainColors.shadowColor(context)!),
       ),
       child: Column(
         children: [
           AccountOptionItem(
-            icon: Icons.payment,
-            label: 'Payment Methods',
-            onTap: onPaymentMethods,
+            icon: Iconsax.global,
+            label: StringsAssetsConstants.language,
+            onTap: onLanguage,
           ),
-          const Divider(height: 1),
+          Divider(height: 1, color: MainColors.shadowColor(context)),
           AccountOptionItem(
-            icon: Icons.support_agent,
-            label: 'Support',
-            onTap: onSupport,
-          ),
-          const Divider(height: 1),
-          AccountOptionItem(
-            icon: Icons.info_outline,
-            label: 'About App',
+            icon: Iconsax.info_circle,
+            label: StringsAssetsConstants.aboutApp,
             onTap: onAbout,
           ),
-          const Divider(height: 1),
+          Divider(height: 1, color: MainColors.shadowColor(context)),
           AccountOptionItem(
-            icon: Icons.logout,
-            label: 'Logout',
+            icon: Iconsax.logout,
+            label: StringsAssetsConstants.logout,
             onTap: onLogout,
-            textColor: Colors.red,
+            textColor: MainColors.errorColor(context),
           ),
         ],
       ),
@@ -75,16 +69,21 @@ class AccountOptionItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      minTileHeight: 56.h,
       leading: Icon(
         icon,
         color: textColor ?? MainColors.primaryColor,
-        size: 24.sp,
+        size: 22.sp,
       ),
       title: Text(
         label,
-        style: TextStyles.bodyMedium(context).copyWith(color: textColor),
+        style: TextStyles.bodyMedium(context).copyWith(
+          color: textColor,
+          fontWeight: FontWeight.w600,
+        ),
       ),
-      trailing: Icon(Icons.chevron_right, size: 24.sp),
+      trailing: Icon(Icons.chevron_right,
+          size: 22.sp, color: MainColors.disableColor(context)),
       onTap: onTap,
     );
   }

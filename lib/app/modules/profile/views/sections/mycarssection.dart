@@ -47,9 +47,9 @@ class MyCarsSection extends StatelessWidget {
                 child: ListView.builder(
                   padding: EdgeInsets.symmetric(horizontal: 8),
                   scrollDirection: Axis.horizontal,
-                  itemCount: cars.value.length + 1,
+                  itemCount: cars.length + 1,
                   itemBuilder: (context, index) {
-                    if (index == cars.value.length) {
+                    if (index == cars.length) {
                       return AddCarCard(onTap: onAddCar);
                     }
                     return CarCard(

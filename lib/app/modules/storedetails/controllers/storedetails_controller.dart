@@ -1,6 +1,4 @@
-import 'dart:developer';
-
-import 'package:cars/app/modules/user_controller.dart';
+import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cars/app/models/frombackend/usermodel.dart';
@@ -9,9 +7,6 @@ import 'package:url_launcher/url_launcher.dart';
 class StoredetailsController extends GetxController {
   final Rx<UserModel> store = UserModel.empty().obs;
   final RxBool isLoading = true.obs;
-  final RxBool isFavorite = false.obs;
-  final RxList<String> storeServices = <String>[].obs;
-  final RxInt selectedTabIndex = 0.obs;
 
   final ScrollController scrollController = ScrollController();
   final RxBool showAppBarTitle = false.obs;
@@ -20,20 +15,10 @@ class StoredetailsController extends GetxController {
   void onInit() {
     super.onInit();
     loadStoreDetails();
-    log('thisis token' + Get.find<UserController>().Token);
     // Listen for scroll to change AppBar appearance
     scrollController.addListener(() {
       showAppBarTitle.value = scrollController.offset > 140;
     });
-
-    // Mock services data - replace with real data
-    storeServices.value = [
-      'Oil Change',
-      'Brake Service',
-      'Engine Repair',
-      'Tire Replacement',
-      'Diagnostics'
-    ];
   }
 
   @override
@@ -65,11 +50,6 @@ class StoredetailsController extends GetxController {
     }
   }
 
-  void toggleFavorite() {
-    isFavorite.toggle();
-    // TODO: Implement backend favorite functionality
-  }
-
   void contactStore() {
     if (store.value.phoneNumber != null &&
         store.value.phoneNumber!.isNotEmpty) {
@@ -78,16 +58,25 @@ class StoredetailsController extends GetxController {
       try {
         launchUrl(Uri.parse('tel:$phoneNumber'));
       } catch (e) {
-        Get.snackbar('Error', 'Could not make the call');
+        Get.snackbar(
+            StringsAssetsConstants.error, StringsAssetsConstants.couldNotCall);
       }
     } else {
       Get.snackbar(
-          'Contact', 'No phone number available for ${store.value.name}');
+          StringsAssetsConstants.contact, StringsAssetsConstants.noPhoneNumber);
     }
   }
 
-  void addreview() {
-    // TODO: Navigate to booking screen
-    Get.snackbar('Book', 'Booking appointment with ${store.value.name}');
+  /// Opens the store's address in the phone's maps app.
+  void openDirections() {
+    final parts = [store.value.address, store.value.commune, store.value.wilaya]
+        .where((p) => p != null && p.trim().isNotEmpty)
+        .join(', ');
+    if (parts.isEmpty) return;
+    launchUrl(
+      Uri.parse(
+          'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(parts)}'),
+      mode: LaunchMode.externalApplication,
+    );
   }
 }

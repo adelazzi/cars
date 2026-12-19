@@ -1,7 +1,4 @@
-
-
-
-
+import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:cars/app/core/styles/colors.dart';
 import 'package:cars/app/core/styles/text_styles.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +31,7 @@ class AddCarCard extends StatelessWidget {
                 color: MainColors.primaryColor, size: 32),
             SizedBox(height: 8),
             Text(
-              'Add New Car',
+              StringsAssetsConstants.addNewCar,
               style: TextStyles.bodySmall(context)
                   .copyWith(color: MainColors.primaryColor),
             ),
@@ -44,4 +41,3 @@ class AddCarCard extends StatelessWidget {
     );
   }
 }
-

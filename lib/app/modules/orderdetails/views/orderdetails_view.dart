@@ -1,5 +1,6 @@
 import 'package:cars/app/models/frombackend/usermodel.dart';
 import 'package:cars/app/modules/user_controller.dart';
+import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,7 +8,6 @@ import 'package:cars/app/core/styles/colors.dart';
 import 'package:cars/app/core/styles/text_styles.dart';
 import 'package:cars/app/models/frombackend/ordermodel.dart';
 import 'package:cars/app/modules/orderdetails/controllers/orderdetails_controller.dart';
-import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class OrderdetailsView extends GetView<OrderdetailsController> {
@@ -19,7 +19,7 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          'Order Details',
+          StringsAssetsConstants.orderDetails,
           style: TextStyles.titleSmall(context)
               .copyWith(color: MainColors.primaryColor),
         ),
@@ -40,11 +40,11 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
                 Icon(
                   Icons.error_outline,
                   size: 60.r,
-                  color: Colors.grey,
+                  color: MainColors.disableColor(context),
                 ),
                 SizedBox(height: 16.h),
                 Text(
-                  'Order not found',
+                  StringsAssetsConstants.orderNotFound,
                   style: TextStyles.titleMedium(context),
                 ),
               ],
@@ -53,8 +53,6 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
         }
 
         final order = controller.order.value!;
-        UserType userrole =
-            Get.find<UserController>().currentUser.value.userType;
 
         return Stack(
           children: [
@@ -85,7 +83,9 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
         );
       }),
       bottomSheet: Obx(
-        () => controller.order.value?.status == OrderStatus.pending
+        () => controller.order.value?.status == OrderStatus.pending &&
+                Get.find<UserController>().currentUser.value.userType ==
+                    UserType.store
             ? _buildActionButtons(context, controller.order.value!)
             : Container(
                 decoration: BoxDecoration(
@@ -101,9 +101,9 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
                 height: 60.h,
                 child: Center(
                   child: Text(
-                    'thank for using our services',
+                    StringsAssetsConstants.thanksForUsing,
                     style: TextStyles.bodyLarge(context).copyWith(
-                      color: MainColors.backgroundColor(context),
+                      color: MainColors.whiteColor,
                     ),
                   ),
                 ),
@@ -117,19 +117,19 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
 
     switch (order.status) {
       case OrderStatus.pending:
-        statusColor = Colors.amber;
+        statusColor = MainColors.accentColor;
         break;
       case OrderStatus.lookingForStore:
-        statusColor = Colors.blue;
+        statusColor = MainColors.infoColor(context)!;
         break;
       case OrderStatus.confirmed:
-        statusColor = Colors.green;
+        statusColor = MainColors.successColor(context)!;
         break;
       case OrderStatus.completed:
-        statusColor = Colors.green.shade700;
+        statusColor = MainColors.successColor(context)!;
         break;
       case OrderStatus.cancelled:
-        statusColor = Colors.red;
+        statusColor = MainColors.errorColor(context)!;
         break;
     }
 
@@ -139,15 +139,8 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
       decoration: BoxDecoration(
         border: Border.all(width: 1.r, color: statusColor),
         borderRadius: BorderRadius.circular(12.r),
-        // color: MainColors.backgroundColor(context),
-        gradient: LinearGradient(
-          colors: [
-            statusColor.withOpacity(0.5),
-            MainColors.backgroundColor(context)!
-          ],
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-        ),
+        color: Color.alphaBlend(statusColor.withOpacity(0.10),
+            Theme.of(context).colorScheme.surface),
         boxShadow: [
           BoxShadow(
             color: MainColors.shadowColor(context)!,
@@ -178,21 +171,19 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Order Status',
+                  StringsAssetsConstants.orderStatus,
                   style: TextStyles.bodyMedium(context),
                 ),
                 SizedBox(height: 4.h),
                 Text(
                   order.status.displayName(),
-                  style: TextStyles.titleMedium(context).copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyles.titleSmall(context),
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'DZD ${order.totalPrice}',
-                  style: TextStyles.titleLarge(context).copyWith(
-                    color: MainColors.backgroundColor(context),
+                  '${order.totalPrice} ${StringsAssetsConstants.currencyDa}',
+                  style: TextStyles.titleMedium(context).copyWith(
+                    color: MainColors.textColor(context),
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -225,7 +216,7 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Order Information',
+            StringsAssetsConstants.orderInformation,
             style: TextStyles.titleMedium(context).copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -233,13 +224,17 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
           const Divider(
             color: MainColors.primaryColor,
           ),
-          _buildDetailRow(context, 'Product', order.productName ?? 'N/A'),
+          _buildDetailRow(context, StringsAssetsConstants.product,
+              order.productName ?? '—'),
           if (order.quantity != null)
-            _buildDetailRow(context, 'Quentity', order.quantity.toString()),
+            _buildDetailRow(context, StringsAssetsConstants.quantity,
+                order.quantity.toString()),
           if (order.description != null && order.description!.isNotEmpty)
-            _buildDetailRow(context, 'Desqreption', order.description!),
+            _buildDetailRow(context, StringsAssetsConstants.description,
+                order.description!),
           if (order.notes != null && order.notes!.isNotEmpty)
-            _buildDetailRow(context, 'Notes', order.notes!),
+            _buildDetailRow(
+                context, StringsAssetsConstants.notes, order.notes!),
         ],
       ),
     );
@@ -267,8 +262,8 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
         children: [
           Text(
             (order.storeName != null && order.storeName!.isNotEmpty)
-                ? 'Store Information'
-                : 'Client Information',
+                ? StringsAssetsConstants.storeInformation
+                : StringsAssetsConstants.clientInformation,
             style: TextStyles.titleMedium(context).copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -277,50 +272,52 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
             color: MainColors.primaryColor,
           ),
           if (order.storeName != null && order.storeName!.isNotEmpty)
-            _buildDetailRow(context, 'Store name', order.storeName ?? 'N/A'),
+            _buildDetailRow(context, StringsAssetsConstants.storeName,
+                order.storeName ?? '—'),
           if (order.firstName != null && order.firstName!.isNotEmpty)
-            _buildDetailRow(context, 'first name', order.firstName ?? 'N/A'),
+            _buildDetailRow(context, StringsAssetsConstants.firstName,
+                order.firstName ?? '—'),
           if (order.lastName != null && order.lastName!.isNotEmpty)
-            _buildDetailRow(context, 'last name', order.lastName ?? 'N/A'),
+            _buildDetailRow(context, StringsAssetsConstants.familyName,
+                order.lastName ?? '—'),
           if (order.phoneNumber != null && order.phoneNumber!.isNotEmpty)
-            if (order.phoneNumber != null && order.phoneNumber!.isNotEmpty)
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 8.h),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 8.h),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      StringsAssetsConstants.phoneNumber,
+                      style: TextStyles.bodyMedium(context).copyWith(
+                        color: MainColors.primaryColor,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () async {
+                        final Uri phoneUri = Uri(
+                          scheme: 'tel',
+                          path: order.phoneNumber,
+                        );
+                        if (await canLaunchUrl(phoneUri)) {
+                          await launchUrl(phoneUri);
+                        }
+                      },
                       child: Text(
-                        'Phone number',
+                        order.phoneNumber!,
                         style: TextStyles.bodyMedium(context).copyWith(
-                          color: MainColors.primaryColor,
+                          fontWeight: FontWeight.w500,
+                          color: MainColors.infoColor(context),
+                          decoration: TextDecoration.underline,
                         ),
                       ),
                     ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: () async {
-                          final Uri phoneUri = Uri(
-                            scheme: 'tel',
-                            path: order.phoneNumber,
-                          );
-                          if (await canLaunchUrl(phoneUri)) {
-                            await launchUrl(phoneUri);
-                          }
-                        },
-                        child: Text(
-                          order.phoneNumber!,
-                          style: TextStyles.bodyMedium(context).copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: Colors.blue,
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
+            ),
         ],
       ),
     );
@@ -347,7 +344,7 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Car Information',
+            StringsAssetsConstants.carInformation,
             style: TextStyles.titleMedium(context).copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -355,14 +352,18 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
           const Divider(
             color: MainColors.primaryColor,
           ),
-          _buildDetailRow(context, 'Car model', order.carModel.toString()),
-          _buildDetailRow(context, 'Car mark', order.carMark.toString()),
           _buildDetailRow(
-              context, 'Car carBoiteVitesse', order.carBoiteVitesse.toString()),
+              context, StringsAssetsConstants.model, order.carModel.toString()),
           _buildDetailRow(
-              context, 'Car carEnergie', order.carEnergie.toString()),
-          _buildDetailRow(context, 'Car Moteur', order.carMoteur.toString()),
-          _buildDetailRow(context, 'Car Year', order.carYear.toString()),
+              context, StringsAssetsConstants.brand, order.carMark.toString()),
+          _buildDetailRow(context, StringsAssetsConstants.transmission,
+              order.carBoiteVitesse.toString()),
+          _buildDetailRow(context, StringsAssetsConstants.fuel_type,
+              order.carEnergie.toString()),
+          _buildDetailRow(context, StringsAssetsConstants.engine,
+              order.carMoteur.toString()),
+          _buildDetailRow(
+              context, StringsAssetsConstants.year, order.carYear.toString()),
         ],
       ),
     );
@@ -426,7 +427,7 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
                 ),
               ),
               child: Text(
-                'Refuse',
+                StringsAssetsConstants.refuse,
                 style: TextStyles.bodyMedium(context),
               ),
             ),
@@ -454,7 +455,7 @@ class OrderdetailsView extends GetView<OrderdetailsController> {
                       ),
                     )
                   : Text(
-                      'Mark as Paid',
+                      StringsAssetsConstants.markAsCompleted,
                       style: TextStyles.bodyMedium(context).copyWith(
                         color: MainColors.whiteColor,
                       ),

@@ -22,58 +22,58 @@ class MainColors {
   static Color? warningColor(BuildContext context) =>
       Theme.of(context).extension<ColorsStyles>()?.warningColor;
 
-  static const Color primaryColor = Color(0xFF1A73E8); // Modern blue
-  static const Color secondaryColor = Color(0xFF34A853); // Modern green
-  static const Color categoryColor = Color(0xFF7F8C8D); // Modern green
-
-
+  // Biyasa identity — "Night garage": deep navy + amber.
+  static const Color primaryColor = Color(0xFF0E1B2C); // Navy
+  static const Color accentColor = Color(0xFFF5A524); // Amber
+  static const Color onAccentColor = Color(0xFF0E1B2C); // Text/icons on amber
+  static const Color accentSoftColor = Color(0xFFFDF1DC); // Amber tint for chips/badges
+  static const Color secondaryColor = accentColor;
+  static const Color categoryColor = Color(0xFF5B6676); // Slate
 
   static const Color whiteColor = Colors.white;
-  static const Color backgroundColorBottomSheet = Color(0xFFF5F7FA); // Light gray
-  static const Color logoutColor = Color(0xFFEA4335); // Modern red
+  static const Color backgroundColorBottomSheet = Color(0xFFF6F5F2); // Ground
+  static const Color logoutColor = Color(0xFFD93025); // Red
   static const Color transparentColor = Colors.transparent;
 
-  static const Color blackColor = Color(0xFF202124); // Dark grayish black
+  static const Color blackColor = Color(0xFF0E1B2C); // Navy ink
 
   static const LinearGradient primaryGradientColor = LinearGradient(
-    colors: [Color(0xFF1A73E8), Color(0xFF4285F4)],
+    colors: [Color(0xFF0E1B2C), Color(0xFF1F3550)],
     begin: Alignment.topRight,
     end: Alignment.bottomLeft,
     stops: [0.2, 0.9],
   );
 
   static const LinearGradient acceptGradientColor = LinearGradient(
-    colors: [Color(0xFF34A853), Color(0xFF81C784)],
+    colors: [Color(0xFF1E8E4E), Color(0xFF4CAF7A)],
     begin: Alignment.bottomCenter,
     end: Alignment.topCenter,
     stops: [0.2, 0.9],
   );
-
-
 }
 
 class LightColors {
-  static const Color backgroundColor = Color(0xFFFDFDFD); // Almost white
-  static const Color shadowColor = Color(0xFFD6D6D6); // Light shadow gray
-  static const Color textColor = Color(0xFF202124); // Dark grayish black
-  static const Color inputColor = Color(0xFFF1F3F4); // Light input gray
-  static const Color disableColor = Color(0xFFBDC1C6); // Muted gray
-  static const Color infoColor = Color(0xFF4285F4); // Vibrant blue
-  static const Color errorColor = Color(0xFFEA4335); // Vibrant red
-  static const Color warningColor = Color(0xFFF9AB00); // Vibrant yellow
-  static const Color successColor = Color(0xFF34A853); // Vibrant green
+  static const Color backgroundColor = Color(0xFFF6F5F2); // Ground (warm off-white)
+  static const Color shadowColor = Color(0xFFE4E2DC); // Warm line grey
+  static const Color textColor = Color(0xFF0E1B2C); // Navy ink
+  static const Color inputColor = Color(0xFFEFEEEA); // Input fill
+  static const Color disableColor = Color(0xFF8A93A0); // Muted slate
+  static const Color infoColor = Color(0xFF2F6FB5); // Info blue
+  static const Color errorColor = Color(0xFFD93025); // Red
+  static const Color warningColor = Color(0xFFF5A524); // Amber
+  static const Color successColor = Color(0xFF1E8E4E); // Green
 }
 
 class DarkColors {
-  static const Color backgroundColor = Color(0xFF202124); // Dark grayish black
-  static const Color shadowColor = Color(0xFF3C4043); // Dark shadow gray
-  static const Color textColor = Color(0xFFE8EAED); // Light grayish white
-  static const Color inputColor = Color(0xFF303134); // Dark input gray
-  static const Color disableColor = Color(0xFF5F6368); // Muted dark gray
+  static const Color backgroundColor = Color(0xFF0B1522); // Night navy
+  static const Color shadowColor = Color(0xFF1F2C40); // Navy line
+  static const Color textColor = Color(0xFFECEEF1); // Off-white
+  static const Color inputColor = Color(0xFF16233A); // Input fill
+  static const Color disableColor = Color(0xFF6B7686); // Muted slate
   static const Color infoColor = Color(0xFF8AB4F8); // Soft blue
   static const Color errorColor = Color(0xFFF28B82); // Soft red
-  static const Color warningColor = Color(0xFFFFD54F); // Soft yellow
-  static const Color successColor = Color(0xFF81C784); // Soft green
+  static const Color warningColor = Color(0xFFFFC566); // Soft amber
+  static const Color successColor = Color(0xFF6FCF97); // Soft green
 }
 
 @immutable

@@ -1,7 +1,8 @@
 import 'package:cars/app/core/constants/images_assets_constants.dart';
+import 'package:cars/app/core/constants/strings_assets_constants.dart';
 import 'package:cars/app/core/styles/colors.dart';
+import 'package:cars/app/core/styles/text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:cars/app/core/utils/translation_util.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,38 +15,44 @@ class LanguageBottomSheet extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.0.w),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: MainColors.backgroundColor(context),
         borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Select Language',
-            style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+            StringsAssetsConstants.selectLanguage,
+            style: TextStyles.labelMedium(context),
           ),
           SizedBox(height: 16.h),
           _buildLanguageOption(
+            context: context,
             language: 'English',
+            code: 'en',
             onTap: () {
+              Navigator.of(context).pop(); // close first, then rebuild
               TranslationUtil.changeLang(lang: TranslationLanguages.english);
-              Get.back(); // Close the bottom sheet
             },
             image: ImagesAssetsConstants.enLangIcon,
           ),
           _buildLanguageOption(
-            language: 'Arabic',
+            context: context,
+            language: 'العربية',
+            code: 'ar',
             onTap: () {
+              Navigator.of(context).pop(); // close first, then rebuild
               TranslationUtil.changeLang(lang: TranslationLanguages.arabic);
-              Get.back(); // Close the bottom sheet
             },
             image: ImagesAssetsConstants.arLangIcon,
           ),
           _buildLanguageOption(
-            language: 'French',
+            context: context,
+            language: 'Français',
+            code: 'fr',
             onTap: () {
+              Navigator.of(context).pop(); // close first, then rebuild
               TranslationUtil.changeLang(lang: TranslationLanguages.french);
-              Get.back(); // Close the bottom sheet
             },
             image: ImagesAssetsConstants.frLangIcon,
           ),
@@ -55,12 +62,13 @@ class LanguageBottomSheet extends StatelessWidget {
   }
 
   Widget _buildLanguageOption({
+    required BuildContext context,
     required String language,
+    required String code,
     required VoidCallback onTap,
     required String image,
   }) {
-    final isSelected = TranslationUtil.currentLang ==
-        Locale(language.substring(0, 2).toLowerCase());
+    final isSelected = TranslationUtil.currentLang == Locale(code);
 
     return ListTile(
       selectedColor: MainColors.primaryColor,
@@ -80,7 +88,10 @@ class LanguageBottomSheet extends StatelessWidget {
           gradient: isSelected
               ? MainColors.primaryGradientColor
               : LinearGradient(
-                  colors: [Colors.grey.shade300, Colors.grey.shade400],
+                  colors: [
+                    MainColors.inputColor(context)!,
+                    MainColors.shadowColor(context)!,
+                  ],
                 ),
           borderRadius: BorderRadius.circular(8.r),
         ),
@@ -95,17 +106,20 @@ class LanguageBottomSheet extends StatelessWidget {
       ),
       title: Text(
         language,
-        style: TextStyle(
-          fontSize: 14.sp,
-          fontWeight: FontWeight.w500,
-          color: isSelected ? MainColors.primaryColor : Colors.black,
+        style: TextStyles.bodyLarge(context).copyWith(
+          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+          color: isSelected
+              ? MainColors.primaryColor
+              : MainColors.textColor(context),
         ),
       ),
       onTap: onTap,
       trailing: Icon(
-        Icons.arrow_forward_ios,
-        size: 16.sp,
-        color: isSelected ? MainColors.primaryColor : Colors.grey,
+        isSelected ? Icons.check_circle_rounded : Icons.arrow_forward_ios,
+        size: isSelected ? 22.sp : 16.sp,
+        color: isSelected
+            ? MainColors.accentColor
+            : MainColors.disableColor(context),
       ),
       contentPadding: EdgeInsets.symmetric(horizontal: 8.w),
     );

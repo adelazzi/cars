@@ -1,12 +1,14 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:cars/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:cars/app/core/styles/colors.dart';
 import 'package:flutter/material.dart';
 
 class ThemeStyles {
   static ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
+    fontFamily: FontsFamilyAssetsConstants.family,
     visualDensity: VisualDensity.adaptivePlatformDensity,
     primaryColor: MainColors.primaryColor,
     scaffoldBackgroundColor: LightColors.backgroundColor,
@@ -60,7 +62,9 @@ class ThemeStyles {
     ),
     colorScheme: ColorScheme.light(
       primary: MainColors.primaryColor,
-      secondary: MainColors.secondaryColor,
+      onPrimary: MainColors.whiteColor,
+      secondary: MainColors.accentColor,
+      onSecondary: MainColors.onAccentColor,
       background: LightColors.backgroundColor,
       error: LightColors.errorColor,
       surface: MainColors.whiteColor,
@@ -82,6 +86,7 @@ class ThemeStyles {
 
   static ThemeData darkTheme = ThemeData(
     brightness: Brightness.dark,
+    fontFamily: FontsFamilyAssetsConstants.family,
     visualDensity: VisualDensity.adaptivePlatformDensity,
     primaryColor: MainColors.primaryColor,
     scaffoldBackgroundColor: DarkColors.backgroundColor,
@@ -106,8 +111,8 @@ class ThemeStyles {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: MainColors.primaryColor,
-        foregroundColor: MainColors.whiteColor,
+        backgroundColor: MainColors.accentColor,
+        foregroundColor: MainColors.onAccentColor,
         elevation: 3,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.r),
@@ -127,7 +132,7 @@ class ThemeStyles {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
-        borderSide: const BorderSide(color: MainColors.primaryColor),
+        borderSide: const BorderSide(color: MainColors.accentColor),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
@@ -135,8 +140,11 @@ class ThemeStyles {
       ),
     ),
     colorScheme: ColorScheme.dark(
-      primary: MainColors.primaryColor,
-      secondary: MainColors.secondaryColor,
+      // Navy disappears on the dark ground, so amber leads in dark mode.
+      primary: MainColors.accentColor,
+      onPrimary: MainColors.onAccentColor,
+      secondary: MainColors.accentColor,
+      onSecondary: MainColors.onAccentColor,
       background: DarkColors.backgroundColor,
       error: DarkColors.errorColor,
       surface: DarkColors.inputColor,

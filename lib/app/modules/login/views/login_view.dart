@@ -1,5 +1,4 @@
 import 'package:cars/app/core/components/bottoms/primary_button_component.dart';
-import 'package:cars/app/core/components/inputs/imagepicker.dart';
 import 'package:cars/app/core/components/inputs/text_input_component_labelinborder.dart';
 import 'package:cars/app/core/components/others/languagebottomsheet.dart';
 import 'package:cars/app/routes/app_pages.dart';
@@ -10,7 +9,6 @@ import 'package:cars/app/core/styles/colors.dart';
 import 'package:cars/app/modules/login/controllers/login_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cars/app/core/styles/text_styles.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 
 class LoginView extends GetView<LoginController> {
   LoginView({Key? key}) : super(key: key);
@@ -25,10 +23,10 @@ class LoginView extends GetView<LoginController> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              MainColors.primaryColor.withOpacity(0.1),
-              MainColors.primaryColor.withOpacity(0.05),
-              Colors.white,
-              MainColors.primaryColor.withOpacity(0.08),
+              MainColors.accentColor.withOpacity(0.12),
+              MainColors.backgroundColor(context)!,
+              MainColors.backgroundColor(context)!,
+              MainColors.primaryColor.withOpacity(0.06),
             ],
             stops: const [0.0, 0.3, 0.7, 1.0],
           ),
@@ -99,8 +97,10 @@ class LoginView extends GetView<LoginController> {
                       Obx(
                         () => controller.isconnected.value
                             ? const SizedBox.shrink()
-                            : SizedBox(
+                            : Container(
                                 height: 40.h,
+                                // leave room for the language button
+                                padding: EdgeInsetsDirectional.only(end: 48.w),
                                 child: InkWell(
                                   onTap: () async {
                                     await controller.checkInternet();
@@ -109,15 +109,24 @@ class LoginView extends GetView<LoginController> {
                                     mainAxisSize: MainAxisSize.min,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Obx(
-                                        () => Text(
-                                          controller.tryconnected.value == true
-                                              ? ' Try connecting '
-                                              : " Network error ",
-                                          style: TextStyles.titleSmall(context)
-                                              .copyWith(
-                                            color: MainColors.disableColor(
-                                                context),
+                                      Flexible(
+                                        child: Obx(
+                                          () => Text(
+                                            controller.tryconnected.value ==
+                                                    true
+                                                ? StringsAssetsConstants
+                                                    .tryingToConnect
+                                                : StringsAssetsConstants
+                                                    .networkError,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style:
+                                                TextStyles.bodyMedium(context)
+                                                    .copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              color: MainColors.disableColor(
+                                                  context),
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -167,9 +176,9 @@ class LoginView extends GetView<LoginController> {
                                       ],
                                     ),
                                     child: Icon(
-                                      Icons.directions_car_rounded,
-                                      size: 40.sp,
-                                      color: Colors.white,
+                                      Icons.where_to_vote_rounded,
+                                      size: 42.sp,
+                                      color: MainColors.accentColor,
                                     ),
                                   ),
 
@@ -185,7 +194,9 @@ class LoginView extends GetView<LoginController> {
                                   Text(
                                     StringsAssetsConstants.signInToContinue,
                                     style: TextStyles.bodyMedium(context)
-                                        .copyWith(color: Colors.black54),
+                                        .copyWith(
+                                            color: MainColors.textColor(context)
+                                                ?.withOpacity(0.65)),
                                   ),
                                 ],
                               ),
@@ -209,7 +220,7 @@ class LoginView extends GetView<LoginController> {
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 20.w, vertical: 50.h),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: Theme.of(context).colorScheme.surface,
                                   borderRadius: BorderRadius.circular(24.r),
                                   boxShadow: [
                                     BoxShadow(
@@ -255,7 +266,9 @@ class LoginView extends GetView<LoginController> {
                                                   ? Icons
                                                       .visibility_off_outlined
                                                   : Icons.visibility_outlined,
-                                              color: Colors.black54,
+                                              color:
+                                                  MainColors.textColor(context)
+                                                      ?.withOpacity(0.6),
                                             ),
                                             onPressed: controller
                                                 .togglePasswordVisibility,
@@ -266,48 +279,36 @@ class LoginView extends GetView<LoginController> {
 
                                     SizedBox(height: 10.h),
 
-                                    // Remember me & Forgot password
-                                    TextButton(
-                                      onPressed: () {
-                                        // Handle forgot password
-                                      },
-                                      child: Text(
-                                        StringsAssetsConstants.forgotPassword,
-                                        style: TextStyles.bodyMedium(context)
-                                            .copyWith(
-                                          color: MainColors.primaryColor,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-
+                                    // TODO: forgot-password flow (button hidden until it exists)
                                     SizedBox(height: 32.h),
 
                                     // Login button
-                                    PrimaryButtonComponent(
-                                      onTap: () {
-                                        // Handle login
-                                        controller.login();
-                                      },
-                                      text: StringsAssetsConstants.signIn,
-                                      isLoading: controller.isLoading.value,
-                                      height: 56.h,
-                                      width: double.infinity,
-                                      borderRadius: BorderRadius.circular(16.r),
-                                      gradient: LinearGradient(
-                                        colors: [
-                                          MainColors.primaryColor,
-                                          MainColors.primaryColor
-                                              .withOpacity(0.8),
-                                        ],
-                                      ),
-                                      boxShadow: BoxShadow(
-                                        color: MainColors.primaryColor
-                                            .withOpacity(0.4),
-                                        blurRadius: 20.r,
-                                        offset: Offset(0, 10.h),
-                                      ),
-                                    ),
+                                    Obx(() => PrimaryButtonComponent(
+                                          onTap: () {
+                                            if (!controller.isLoading.value) {
+                                              controller.login();
+                                            }
+                                          },
+                                          text: StringsAssetsConstants.signIn,
+                                          isLoading: controller.isLoading.value,
+                                          height: 56.h,
+                                          width: double.infinity,
+                                          borderRadius:
+                                              BorderRadius.circular(16.r),
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              MainColors.primaryColor,
+                                              MainColors.primaryColor
+                                                  .withOpacity(0.8),
+                                            ],
+                                          ),
+                                          boxShadow: BoxShadow(
+                                            color: MainColors.primaryColor
+                                                .withOpacity(0.4),
+                                            blurRadius: 20.r,
+                                            offset: Offset(0, 10.h),
+                                          ),
+                                        )),
                                   ],
                                 ),
                               ),
@@ -330,8 +331,9 @@ class LoginView extends GetView<LoginController> {
                               children: [
                                 Text(
                                   StringsAssetsConstants.dontHaveAccount,
-                                  style: TextStyles.bodySmall(context)
-                                      .copyWith(color: Colors.black54),
+                                  style: TextStyles.bodySmall(context).copyWith(
+                                      color: MainColors.textColor(context)
+                                          ?.withOpacity(0.65)),
                                 ),
                                 TextButton(
                                   onPressed: () {

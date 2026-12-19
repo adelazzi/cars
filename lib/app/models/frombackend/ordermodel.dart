@@ -222,18 +222,19 @@ enum OrderStatus {
   cancelled,
   ;
 
+  /// Status label in the current language.
   String displayName() {
     switch (this) {
       case OrderStatus.pending:
-        return 'Pending';
+        return 'order_status_pending'.tr;
       case OrderStatus.lookingForStore:
-        return 'Looking for Store';
+        return 'order_status_looking_for_store'.tr;
       case OrderStatus.confirmed:
-        return 'Confirmed';
+        return 'order_status_confirmed'.tr;
       case OrderStatus.completed:
-        return 'Completed';
+        return 'order_status_completed'.tr;
       case OrderStatus.cancelled:
-        return 'Cancelled';
+        return 'order_status_cancelled'.tr;
     }
   }
 
